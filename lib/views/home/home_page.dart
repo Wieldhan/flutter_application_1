@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/views/login/login_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_application_1/bloc/logout_bloc.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -25,7 +26,7 @@ class _HomeState extends State<Home> {
     });
   }
 
-  Future<void> _logout() async {
+  Future<void> _logoutConfirmation(BuildContext context) async {
     final shouldLogout = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -33,31 +34,26 @@ class _HomeState extends State<Home> {
         content: const Text("Apakah Anda yakin ingin logout?"),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, false), // batal
+            onPressed: () => Navigator.of(context).pop(false),
             child: const Text(
               "Batal",
               style: TextStyle(color: Colors.blueAccent),
             ),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(context, true), // konfirmasi
+            onPressed: () => Navigator.of(context).pop(true),
             child: const Text("Logout", style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
     );
 
-    if (shouldLogout != true) return; // jika batal, hentikan proses
-    // hapus token
-    await storage.delete(key: 'token');
-    if (!mounted) return;
-
-    // pindah ke halaman login dan hapus semua route sebelumnya
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (_) => const LoginPage()),
-      (route) => false,
-    );
+    if (shouldLogout == true) {
+      // Kirim event logout ke BLoC
+      if (context.mounted) {
+        context.read<LogoutBloc>().add(LogoutSubmitted());
+      }
+    }
   }
 
   @override
@@ -67,7 +63,7 @@ class _HomeState extends State<Home> {
         title: const Text("Home"),
         actions: [
           IconButton(
-            onPressed: _logout,
+            onPressed: () => _logoutConfirmation(context),
             icon: const Icon(Icons.logout),
             tooltip: "Logout",
           ),

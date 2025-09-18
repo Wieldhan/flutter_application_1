@@ -33,7 +33,6 @@ dependencies:
   flutter_secure_storage: ^8.0.0
   cupertino_icons: ^1.0.8
   http: ^1.5.0
-  mockito: ^5.5.0
   dio: ^5.9.0
   dartz: ^0.10.1
   bloc: ^9.0.0
@@ -46,6 +45,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  mockito:
+    ^5.5.0
 
     # The "flutter_lints" package below contains a set of recommended lints to
     # encourage good coding practices. The lint set provided by the package is

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+part of 'login_page.dart';
 
 class LoginHeader extends StatelessWidget {
   const LoginHeader({super.key});
